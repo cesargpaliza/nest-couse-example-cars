@@ -7,9 +7,9 @@ import { CreateCarDto, UpdateCarDto } from './dto';
 export class CarsService {
 
   private cars: Car[] = [
-    { id: uuidv4(), brand: 'Toyota', model: 'Corolla' },
-    { id: uuidv4(), brand: 'Honda', model: 'Civic' },
-    { id: uuidv4(), brand: 'Ford', model: 'Focus' },
+    // { id: uuidv4(), brand: 'Toyota', model: 'Corolla' },
+    // { id: uuidv4(), brand: 'Honda', model: 'Civic' },
+    // { id: uuidv4(), brand: 'Ford', model: 'Focus' },
   ];
 
   findAll() {
@@ -58,5 +58,10 @@ export class CarsService {
     if(!carDB) throw new BadRequestException('Car id is not valid')
     this.cars = this.cars.filter( car => car.id !== id )
   }
+
+  fillCarsWithSeedData ( cars: Car[] ) {
+    this.cars = cars;
+  }
+
 
 }

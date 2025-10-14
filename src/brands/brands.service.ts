@@ -9,13 +9,14 @@ import { brotliDecompressSync } from 'zlib';
 export class BrandsService {
 
 
-  //creadmos el arreglo con una entrada por ahora
+  //creamos el arreglo con una entrada por ahora
   private brands: Brand[] = [
-    {
-      id: uuid(),
-      name: 'Toyota',
-      createdAt: new Date().getTime()
-    }
+    // referencia
+    // {
+    //   id: uuid(),
+    //   name: 'Toyota',
+    //   createdAt: new Date().getTime()
+    // }
   ]
 
 
@@ -47,8 +48,6 @@ export class BrandsService {
   update(id: string, updateBrandDto: UpdateBrandDto) {
     
     let brandDB = this.findOne(id)
-    
-    console.log('-->', brandDB)
 
     this.brands = this.brands.map( brand => {
       if(brand.id === id){
@@ -64,4 +63,9 @@ export class BrandsService {
   remove(id: string) {
     this.brands = this.brands.filter( brand => brand.id !== id)
   }
+
+  fillBrandsWithSeedData ( brands: Brand[] ) {
+      this.brands = brands;
+  }
+
 }

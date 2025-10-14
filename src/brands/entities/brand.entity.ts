@@ -1,7 +1,7 @@
 export class Brand {
   id: string;
   name: string;
-  createdAt: number;
+  createdAt?: number;
   updateAt?: number;
 
 }
